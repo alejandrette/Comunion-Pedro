@@ -1,23 +1,70 @@
-<!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
-</html>
+---
+import "../styles/global.css";
+---
 
-<style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
-</style>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Primera Comunión · Pedro González</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <slot />
+    </div>
+
+    <script>
+      // Countdown
+      function updateCountdown() {
+        const target = new Date('2026-06-13T10:00:00');
+        const now = new Date();
+        const diff = target.getTime() - now.getTime();
+
+        const days = document.getElementById('cd-days');
+        const hours = document.getElementById('cd-hours');
+        const mins = document.getElementById('cd-mins');
+        const secs = document.getElementById('cd-secs');
+
+        if (!days || !hours || !mins || !secs) return;
+
+        if (diff <= 0) {
+          days.textContent = '🎉';
+          hours.textContent = '00';
+          mins.textContent = '00';
+          secs.textContent = '00';
+          return;
+        }
+
+        const pad = (n: number) => String(n).padStart(2, '0');
+
+        days.textContent = String(Math.floor(diff / 86400000));
+        hours.textContent = pad(Math.floor((diff % 86400000) / 3600000));
+        mins.textContent = pad(Math.floor((diff % 3600000) / 60000));
+        secs.textContent = pad(Math.floor((diff % 60000) / 1000));
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Reveal scroll
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('visible');
+            e.target.querySelectorAll('.reveal-child')
+              .forEach(c => c.classList.add('visible'));
+          }
+        });
+      }, { threshold: 0.1 });
+
+      document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    </script>
+  </body>
+</html>

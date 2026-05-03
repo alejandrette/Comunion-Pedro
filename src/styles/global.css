@@ -1,0 +1,552 @@
+:root {
+      --cream: #fdfaf5;
+      --parchment: #f8f3ea;
+      --navy-dark: #141c52;
+      --navy: #1c2a80;
+      --gold: #c8943a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #e8e4db; font-family: 'Lato', sans-serif; }
+
+    .page-wrapper {
+      max-width: 390px;
+      margin: 0 auto;
+      background: var(--cream);
+      min-height: 100vh;
+      overflow: hidden;
+      box-shadow: 0 0 60px rgba(0,0,0,0.3);
+    }
+
+    /* ── HERO ── */
+    .hero {
+      position: relative;
+      background: linear-gradient(180deg, #0d1640 0%, #141c52 40%, #1c2a80 100%);
+      overflow: hidden;
+    }
+
+    .hero-bg-circle-1 {
+      position: absolute; top: -60px; right: -60px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: rgba(44, 84, 239, 0.15);
+    }
+    .hero-bg-circle-2 {
+      position: absolute; bottom: 80px; left: -40px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(200, 148, 58, 0.08);
+    }
+
+    .hero-photo {
+      position: relative;
+      width: 100%; height: 380px;
+      overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .hero-photo-bg {
+      width: 100%; height: 100%;
+      background: linear-gradient(160deg, #1a2b6b 0%, #253080 40%, #1c2a80 100%);
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* Silhouette placeholder */
+    .photo-placeholder {
+      width: 160px; height: 240px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50% 50% 0 0;
+      display: flex; align-items: flex-end; justify-content: center;
+      padding-bottom: 20px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .hero-photo-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0; height: 120px;
+      background: linear-gradient(to top, #141c52, transparent);
+    }
+
+    /* Papel picado */
+    .papel-picado {
+      display: flex; justify-content: center; padding: 8px 12px;
+      gap: 2px; position: relative; z-index: 2;
+    }
+    .papel-piece {
+      width: 22px; height: 30px; flex-shrink: 0;
+      clip-path: polygon(0 0, 100% 0, 100% 68%, 50% 100%, 0 68%);
+    }
+    .papel-piece:nth-child(3n+1) { background: #fcd96a; }
+    .papel-piece:nth-child(3n+2) { background: #93c5fd; }
+    .papel-piece:nth-child(3n) { background: rgba(255,255,255,0.85); }
+
+    /* Hero name */
+    .hero-name {
+      text-align: center;
+      position: relative; z-index: 2;
+      padding: 8px 16px 4px;
+    }
+    .hero-name h1 {
+      font-family: 'Great Vibes', cursive;
+      color: #fff;
+      font-size: 3.2rem;
+      line-height: 1.15;
+      text-shadow: 0 2px 24px rgba(200,148,58,0.5);
+    }
+    .dots-row {
+      display: flex; justify-content: center; gap: 6px;
+      margin: 6px 0;
+    }
+    .dot { width: 6px; height: 6px; border-radius: 50%; background: #fcd96a; opacity: 0.75; }
+
+    /* Comunion title */
+    .comunion-title {
+      text-align: center;
+      padding: 6px 16px 32px;
+      position: relative; z-index: 2;
+    }
+    .comunion-title .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: #fcd96a;
+      margin-bottom: 2px;
+    }
+    .comunion-title h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: white;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .cross-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Bottom wave */
+    .hero-wave { display: block; width: 100%; margin-bottom: -2px; }
+
+    /* ── INVITACION HEADER ── */
+    .invite-header {
+      background: var(--cream);
+      padding: 40px 32px;
+      text-align: center;
+    }
+
+    .invite-header .intro {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: #1c2a80;
+      line-height: 1.65;
+      margin-bottom: 8px;
+    }
+
+    .invite-header .parent-name {
+      font-family: 'Great Vibes', cursive;
+      font-size: 2rem;
+      color: #141c52;
+      line-height: 1.2;
+    }
+
+    .invite-header .and-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #1c2a80;
+      opacity: 0.7;
+      margin: 2px 0;
+    }
+
+    .ornament-divider {
+      display: flex; align-items: center; gap: 12px;
+      margin: 18px 24px;
+    }
+    .ornament-divider::before, .ornament-divider::after {
+      content: ''; flex: 1; height: 1px;
+      background: linear-gradient(to right, transparent, #c8943a, transparent);
+    }
+
+    .section-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #1c2a80;
+      opacity: 0.75;
+      margin-bottom: 10px;
+    }
+
+    .invite-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      color: #1c2a80;
+      line-height: 1.7;
+    }
+
+    /* Blue roses */
+    .roses-row {
+      display: flex; justify-content: center; gap: 8px;
+      margin-top: 20px;
+    }
+
+    /* ── FECHA / COUNTDOWN ── */
+    .fecha-section {
+      background: var(--parchment);
+      padding: 36px 24px;
+      text-align: center;
+    }
+
+    .date-badge {
+      max-width: 260px;
+      margin: 0 auto;
+      border: 2.5px solid #141c52;
+      border-radius: 4px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(20,28,82,0.15);
+    }
+    .date-badge-header {
+      background: #141c52;
+      padding: 8px 16px;
+    }
+    .date-badge-header p {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.4em;
+      text-transform: uppercase;
+      color: white;
+    }
+    .date-badge-body {
+      background: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      padding: 16px;
+    }
+    .date-badge-body .month {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #141c52;
+    }
+    .date-badge-body .divider { width: 1px; height: 48px; background: #b9ccff; }
+    .date-badge-body .day {
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: #141c52;
+      line-height: 1;
+    }
+    .date-badge-body .year {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #141c52;
+    }
+    .date-badge-footer {
+      background: #141c52;
+      height: 4px;
+    }
+
+    .countdown-label {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: #1c2a80;
+      opacity: 0.75;
+      margin: 24px 0 12px;
+    }
+
+    .countdown {
+      display: flex; justify-content: center; gap: 12px;
+    }
+    .cd-unit { display: flex; flex-direction: column; align-items: center; }
+    .cd-box {
+      background: #141c52;
+      color: white;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      width: 60px; height: 60px;
+      display: flex; align-items: center; justify-content: center;
+      border-radius: 6px;
+      transition: transform 0.2s;
+    }
+    .cd-box:hover { transform: scale(1.05); }
+    .cd-box.secs {
+      background: #1c2a80;
+      color: #fcd96a;
+      border: 1px solid #c8943a;
+    }
+    .cd-label {
+      font-family: 'Lato', sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1c2a80;
+      margin-top: 4px;
+      opacity: 0.75;
+    }
+
+    /* ── EVENTO ── */
+    .evento-section {
+      background: var(--cream);
+      padding: 40px 24px;
+    }
+
+    .cards-grid {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 14px; margin-bottom: 20px;
+    }
+
+    .event-card {
+      background: white;
+      border-radius: 12px;
+      padding: 20px 14px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(28,42,128,0.08);
+      border: 1px solid rgba(28,42,128,0.08);
+      transition: box-shadow 0.3s;
+    }
+    .event-card:hover { box-shadow: 0 6px 24px rgba(28,42,128,0.15); }
+
+    .event-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: #141c52;
+      font-weight: 600;
+      margin: 12px 0 6px;
+    }
+    .event-card .time-main {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: #1c2a80;
+    }
+    .event-card .time-sep {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.75rem;
+      color: #6b7280;
+    }
+
+    .location-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: #141c52;
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      text-decoration: none;
+      margin-top: 10px;
+      transition: background 0.2s;
+    }
+    .location-btn:hover { background: #1c2a80; }
+
+    .comida-card {
+      background: white;
+      border-radius: 12px;
+      padding: 22px 20px;
+      text-align: center;
+      box-shadow: 0 2px 12px rgba(28,42,128,0.08);
+      border: 1px solid rgba(28,42,128,0.08);
+      margin: 0 16px;
+      transition: box-shadow 0.3s;
+    }
+    .comida-card:hover { box-shadow: 0 6px 24px rgba(28,42,128,0.15); }
+    .comida-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem;
+      color: #141c52; font-weight: 600;
+      margin: 12px 0 4px;
+    }
+    .comida-card .time {
+      font-family: 'Lato', sans-serif;
+      font-weight: 700; font-size: 0.9rem;
+      color: #1c2a80;
+    }
+
+    /* ── CONFIRMACION ── */
+    .confirm-section {
+      background: var(--parchment);
+      padding: 44px 24px;
+      text-align: center;
+    }
+    .confirm-section h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: #141c52;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+    .confirm-section p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.95rem;
+      color: #1c2a80;
+      line-height: 1.65;
+      margin-bottom: 28px;
+    }
+
+    .confirm-btn {
+      display: inline-flex;
+      align-items: center; gap: 10px;
+      background: linear-gradient(135deg, #141c52 0%, #1c2a80 50%, #141c52 100%);
+      background-size: 200% auto;
+      color: white;
+      font-family: 'Lato', sans-serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 6px 24px rgba(20,28,82,0.35);
+      transition: all 0.3s;
+    }
+    .confirm-btn:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 10px 32px rgba(20,28,82,0.45);
+    }
+
+    /* ── FOOTER ── */
+    .site-footer {
+      background: #141c52;
+      text-align: center;
+      padding: 32px 24px;
+    }
+    .site-footer .name {
+      font-family: 'Great Vibes', cursive;
+      color: #fcd96a;
+      font-size: 1.6rem;
+      margin-top: 12px;
+    }
+    .site-footer .sub {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(219,234,254,0.6);
+      margin-top: 4px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes pulseSoft {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.65; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .cross-float { animation: float 4s ease-in-out infinite; }
+    #cd-secs { animation: pulseSoft 1s ease-in-out infinite; }
+
+    .reveal {
+      opacity: 0; transform: translateY(24px);
+      transition: opacity 0.85s ease, transform 0.85s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* stagger children */
+    .reveal-child { 
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-child.visible { opacity: 1; transform: none; }
+    .reveal-child:nth-child(2) { transition-delay: 0.15s; }
+    .reveal-child:nth-child(3) { transition-delay: 0.3s; }
+
+    /* roses */
+    .rose-svg { transition: transform 0.3s; }
+    .rose-svg:hover { transform: scale(1.15) rotate(10deg); }
+
+    /* Desktop centering */
+    @media (min-width: 480px) {
+      body { padding: 24px 0; }
+    }
+
+
+
+    /* Foto */
+    /* ───────── HERO PHOTO NUEVA ───────── */
+
+.hero-photo {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* marco con forma tipo "arco" */
+.hero-photo-frame {
+  position: relative;
+  width: 210px;
+  height: 320px;
+
+  border-radius: 120px 120px 30px 30px;
+  overflow: hidden;
+
+  border: 1px solid rgba(255,255,255,0.15);
+
+  box-shadow: 0 20px 60px rgba(0,0,0,0.35);
+}
+
+/* imagen real */
+.hero-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* degradado azul oscuro (bottom → middle) */
+.hero-photo-gradient {
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    to top,
+    rgba(10, 18, 60, 0.95) 0%,
+    rgba(10, 18, 60, 0.6) 35%,
+    rgba(10, 18, 60, 0) 65%
+  );
+
+  pointer-events: none;
+}
+
+/* sombra inferior extra del hero */
+.hero-photo-overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 120px;
+
+  background: linear-gradient(to top, #141c52, transparent);
+}
